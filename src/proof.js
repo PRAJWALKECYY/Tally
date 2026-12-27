@@ -5,10 +5,12 @@
   const opt = { rap: true, value: true, name: true, serial: true, then: true, note: '' };
   let win = null, blurred = false;
   const nameOf = (u) => (S.settings.streamer || !opt.name ? '' : (u && (u.displayName || u.name)) || '');
+  const titled = (s) => (s.title && (S.settings.streamer || !opt.name) ? 'One side gave' : s.title);
   const DONE = (t) => /complet/i.test(t.status || '');
 
   /* Values on the day of the trade when they are known, today's otherwise. */
   async function price(t) {
+    if (t.then) return { can: true, sides: (then) => ['give', 'get'].map((k) => ({ ...t[k], items: then ? t[k].items : t[k].items.map((i) => U.resolve(i)) })) }; // someone else's trade, already priced
     const all = [...t.give.items, ...t.get.items], hist = t.at && DONE(t) ? await root.TallyBook.history(all) : {}, past = all.map((i) => L.resolveAt(S.db, i, hist, t.at || Date.now()));
     return { can: DONE(t) && !!t.at && past.length > 0 && past.every((e) => e.exact && e.exactRap), sides: (then) => ['give', 'get'].map((k) => ({ user: t[k].user, robux: t[k].robux, items: t[k].items.map((i) => (then ? L.resolveAt(S.db, i, hist, t.at) : U.resolve(i))) })) };
   }
@@ -32,8 +34,8 @@
     const Hh = 84 + part(give) + (lines ? 66 : 20) + part(get) + 48;
     c.width = W * k; c.height = Hh * k; x.scale(k, k); x.fillStyle = C('bg'); x.fillRect(0, 0, W, Hh);
     const mark = (px, py, s) => { x.fillStyle = C('mark'); x.beginPath(); x.arc(px + s / 2, py - s * 0.36, s / 2, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = s * 0.14; x.lineCap = 'round'; x.beginPath(); x.moveTo(px + s * 0.29, py - s * 0.53); x.lineTo(px + s * 0.71, py - s * 0.53); x.moveTo(px + s / 2, py - s * 0.53); x.lineTo(px + s / 2, py - s * 0.1); x.stroke(); };
-    const who = nameOf(t.get.user);
-    font(700, 26); x.fillStyle = C('text'); x.textAlign = 'left'; x.fillText(cut(who ? `Trade with ${who}` : 'Trade', W - P * 2), P, 54);
+    const who = t.then ? '' : nameOf(t.get.user);
+    font(700, 26); x.fillStyle = C('text'); x.textAlign = 'left'; x.fillText(cut(who ? `Trade with ${who}` : t.then ? 'Trade proof' : 'Trade', W - P * 2), P, 54);
     let y = 84;
     const side = (title, s, tot) => {
       text(title, P, y + 16, 700, 18, 'text'); y += 34;
@@ -56,7 +58,7 @@
       if (opt.rap) total('Total RAP', tot.rap); if (opt.value) total('Value', tot.value, true);
       y += 6;
     };
-    side(done ? 'Items you gave' : 'Items you will give', give, r.give);
+    side(titled(t.give) || (done ? 'Items you gave' : 'Items you will give'), give, r.give);
     if (lines) {
       y += 14; const list = [opt.rap && [r.rapDiff, r.rapPct, 'RAP'], opt.value && [r.diff, r.pct, 'Value']].filter(Boolean), w = (W - P * 2 - (list.length - 1) * 15) / list.length;
       list.forEach(([d, p, name], i) => {
@@ -67,13 +69,14 @@
       });
       y += 52;
     } else y += 20;
-    side(done ? 'Items you received' : 'Items you will receive', get, r.get);
+    side(titled(t.get) || (done ? 'Items you received' : 'Items you will receive'), get, r.get);
     const when = t.at ? new Date(t.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
     text([done ? 'Completed' : t.status || '', when].filter(Boolean).join(' '), P, Hh - 20, 600, 14, 'dim');
-    text(then ? 'Rolimons values on that day' : `Rolimons values, ${new Date(S.dbAt || Date.now()).toLocaleDateString()}`, W - P, Hh - 20, 400, 14, 'dim', 'right');
+    text(then ? t.then || 'Rolimons values on that day' : `Rolimons values, ${new Date(S.dbAt || Date.now()).toLocaleDateString()}`, W - P, Hh - 20, 400, 14, 'dim', 'right');
     return c;
   }
   function words(t, [give, get]) {
+    if (t.text) return [t.text, opt.note.trim() ? `Note: ${opt.note.trim()}` : ''].filter(Boolean).join('\n').replace(opt.name ? /$^/ : /^[SR]: .*\n/gm, '');
     const r = L.evaluate(give, get), s = (x) => [...x.items.map((i) => (i.acr && L.norm(i.acr) !== L.norm(i.name) ? `${i.name} (${i.acr})` : i.name)), ...(x.robux ? [`${L.full(x.robux)} Robux`] : [])].join(' + ') || 'Nothing', k = (n) => (n >= 1e6 ? `${+(n / 1e6).toFixed(2)}m` : n >= 1e3 ? `${+(n / 1e3).toFixed(1)}k` : L.full(n)), who = nameOf(t.get.user);
     return [`${s(give)} / ${s(get)}`, `${k(r.give.value)} v ${k(r.get.value)} (${r.diff ? `${k(Math.abs(r.diff))} op ${r.diff > 0 ? 'to me' : 'from me'}` : 'even'})`, who ? `With: ${who}` : '', t.at ? `Date: ${new Date(t.at).toLocaleDateString()}` : '', opt.note.trim() ? `Note: ${opt.note.trim()}` : ''].filter(Boolean).join('\n');
   }
@@ -88,7 +91,7 @@
     const blob = () => new Promise((ok) => me.canvas.toBlob(ok, 'image/png'));
     const save = async () => { const a = h('a', { href: URL.createObjectURL(await blob()), download: `trade-${t.id || 'proof'}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
     const acts = h('div.tly-acts', {}, btn('Copy picture', async (b) => { if (!me.canvas) return; try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob() })]); flash(b, 'Copied'); } catch { await save(); flash(b, 'Saved instead'); } }, '.main'), btn('Copy text', async (b) => { try { await navigator.clipboard.writeText(area.value); flash(b, 'Copied'); } catch { area.select(); flash(b, 'Press Ctrl+C'); } }), btn('Save picture', async (b) => { if (me.canvas) { await save(); flash(b, 'Saved'); } }));
-    const box = h('div.pwin', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Trade proof', tabindex: -1 }, h('header', {}, h('h2', {}, 'Trade proof'), h('button.tly-btn.sq.ghost', { type: 'button', 'aria-label': 'Close', onclick: close }, U.icon('x', 20))),
+    const box = h('div.pwin', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Trade proof', tabindex: -1 }, h('header', {}, h('h2', {}, 'Trade proof'), t.then ? null : h('button.tly-btn', { type: 'button', onclick: () => { close(); root.TallyDesk.proofs('mine'); } }, 'All your proofs'), h('button.tly-btn.sq.ghost', { type: 'button', 'aria-label': 'Close', onclick: close }, U.icon('x', 20))),
       h('div.pbody', {}, shot, h('div.pside', {}, h('h4', {}, 'Show in the picture'), checks, h('h4', {}, 'Text to paste'), h('input', { type: 'text', maxlength: 160, placeholder: 'Add a note (optional)', 'aria-label': 'Note', value: opt.note, oninput: (e) => { opt.note = e.target.value; retext(); } }), area, acts)));
     const me = win = { el: h('div.pback', { onmousedown: (e) => { if (e.target === e.currentTarget) close(); } }, box), back, canvas: null };
     host.append(me.el); box.focus();

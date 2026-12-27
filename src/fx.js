@@ -1,6 +1,6 @@
 /* Theme scenes: snow, bats, stars, petals and gold leaf with real depth, drawn on the graphics card behind Tally's own window.
    Every position is worked out in the shader, so a frame costs the page two draw calls however much is falling.
-   It draws only while the panel is open, never faster than 60 times a second, and thins itself out, then stops, on a computer that can't keep up. */
+   It draws only while the panel is open, never faster than 60 times a second. It thins itself out only when it has checked that it is what's slowing things down, and fills back up later. */
 (function (root) {
   'use strict';
   const SCENES = { christmas: { mode: 0, n: 520 }, halloween: { mode: 1, n: 190 }, midnight: { mode: 2, n: 700 }, sakura: { mode: 3, n: 190 }, gold: { mode: 4, n: 300 }, roblox: { mode: 5, n: 30 } };
@@ -225,17 +225,28 @@ void main() {
   const STEPS = [[1, 1], [0.6, 1], [0.35, 1], [0.35, 2]]; // share of things drawn, and every how many frames
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let canvas = null, art = null, theme = null, level = 'full', raf = 0, last = 0, clock = 40, step = 0, slow = 0, seen = 0, tick = 0, off = false, light = false, rush = 0;
+  let busy = false, test = null, rest = 0, fell = 0, lostAt = 0, losses = 0; // busy: something heavier is open on top. test: a short pause to see whether the scene is to blame
   let px = 0, py = 0, mx = 0, my = 0;
   const stats = { frames: 0, cost: 0 };
   function size() { if (!canvas) return; const k = light ? Math.min(0.7, 1344 / innerWidth) : Math.min(1, 1920 / innerWidth), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }
   function loop(now) {
     raf = requestAnimationFrame(loop);
     const d = now - last; if (d < 14) return; // 60 a second is plenty on a faster screen
-    last = now;
+    last = now; if (busy) return; // something in front of the whole scene needs the graphics card, so hold still behind it
     if (d < 400) {
-      // Judge it over a second at a time. Three slow seconds in a row means less to draw.
-      seen++; tick += d;
-      if (tick > 1000) { slow = tick / seen > 24 ? slow + 1 : 0; seen = tick = 0; if (slow >= 3) { slow = 0; if (++step >= STEPS.length) { stop(); if (light) { off = true; canvas.style.opacity = 0; } else lighten(); return; } } }
+      if (test) {
+        // Not drawing for a moment. If the page is just as slow without the scene, the scene isn't the problem and stays as it is.
+        test.d += d; if (++test.n < 14) return;
+        const without = test.d / test.n, was = test.was; test = null; seen = tick = slow = 0; rest = now + 20000;
+        if (without < was * 0.75) { rest = now + 3000; fell = now; if (++step >= STEPS.length) { step = STEPS.length - 1; stop(); if (light) { off = true; canvas.style.opacity = 0; } else lighten(); return; } }
+        return;
+      }
+      if (now < rest) seen = tick = slow = 0;
+      else {
+        // Judge it over a second at a time. Three slow seconds in a row is worth a closer look; a good half minute brings everything back.
+        seen++; tick += d;
+        if (tick > 1000) { const each = tick / seen; slow = each > 24 ? slow + 1 : 0; seen = tick = 0; if (slow >= 3) { slow = 0; test = { d: 0, n: 0, was: each }; return; } if (step && !slow && now - fell > 30000) { step--; fell = now; } }
+      }
       clock += (d / 1000) * (level === 'calm' ? 0.45 : 1 + rush); rush *= Math.exp(-d / 420);
     }
     const [part, every] = STEPS[step]; if (every > 1 && stats.frames++ % every) return;
@@ -245,11 +256,17 @@ void main() {
     root.TallyDecor?.draw(clock, false, step > 1 || level === 'calm' ? 2 : 1);
     if (every === 1) stats.frames++; stats.cost += performance.now() - t0;
   }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function stop() { cancelAnimationFrame(raf); raf = 0; test = null; }
   /* The graphics card can't do it here, so carry on with the light version on a fresh canvas. */
   function lighten() {
     const n = canvas.cloneNode(), t = theme, go = !!raf || !!canvas.parentNode; stop(); light = true; canvas.replaceWith(n);
     if (t && set(n, t, level) && go && !document.hidden) run();
+  }
+  /* The graphics card dropped the scene, which can happen when it restarts or something else overloads it. Start again on a fresh canvas; only if it keeps happening, use the light version. */
+  function renew() {
+    const at = performance.now(); losses = at - lostAt < 60000 ? losses + 1 : 1; lostAt = at; if (losses > 3) return lighten();
+    const n = canvas.cloneNode(), t = theme, go = !!raf; stop(); canvas.replaceWith(n); canvas = n; art = null; theme = null;
+    setTimeout(() => { if (canvas !== n || art) return; canvas = null; if (t && set(n, t, level) && go && !document.hidden) run(); }, 400 * losses);
   }
   /* A gust: everything rushes by for a moment, then settles. */
   const gust = (v) => { if (raf && level === 'full') rush = Math.max(rush, v); };
@@ -262,7 +279,7 @@ void main() {
       stop(); canvas = node; theme = null;
       art = light ? null : painter(node, { failIfMajorPerformanceCaveat: true });
       if (!art) { light = true; art = sketcher(node); } // Chrome's graphics acceleration is off
-      node.addEventListener('webglcontextlost', () => { if (canvas === node && !light) { art = null; lighten(); } });
+      node.addEventListener('webglcontextlost', () => { if (canvas === node && !light) renew(); });
     }
     if (!art) return false;
     size();
@@ -309,5 +326,5 @@ void main() {
     area.addEventListener('pointerleave', drop); area.addEventListener('scroll', drop, { capture: true, passive: true });
   }
 
-  root.TallyFx = { set, tone: (light) => { pale = light; }, run, stop, gust, point, tilt, pictures, has: (t) => !!SCENES[t], stats, get state() { return { running: !!raf, step, off, theme, level, gl: !!art && !light, light }; } };
+  root.TallyFx = { set, tone: (light) => { pale = light; }, run, stop, gust, hold: (v) => { busy = v; last = performance.now(); seen = tick = slow = 0; test = null; }, point, tilt, pictures, has: (t) => !!SCENES[t], stats, get state() { return { running: !!raf, step, off, theme, level, gl: !!art && !light, light }; } };
 })(globalThis);

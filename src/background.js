@@ -234,7 +234,39 @@ async function edges(url) {
   x.drawImage(pic, 0, 0, n, n); pic.close();
   const a = x.getImageData(0, 0, n, n).data; let l = n, t = n, r = -1, b = -1;
   for (let i = 0; i < n * n; i++) if (a[i * 4 + 3] > 40) { const px = i % n, py = (i / n) | 0; l = Math.min(l, px); r = Math.max(r, px); t = Math.min(t, py); b = Math.max(b, py); }
-  return r < 0 ? all : [l / n, t / n, (r + 1) / n, (b + 1) / n];
+  if (r < 0) return all;
+  let edge = 0; for (let i = 0; i < n; i++) for (const q of [i, (n - 1) * n + i, i * n, i * n + n - 1]) if (a[q * 4 + 3] > 90) edge++;
+  return [l / n, t / n, (r + 1) / n, (b + 1) / n, edge > 14 ? 1 : 0]; // 1: the picture is cut off at its border, like glowing swords
+}
+/* Roblox's own 3D model of an avatar or item, the one behind the 3D button on its pages. Reading it needs you to be signed in; without it the display case uses pictures. */
+let no3d = 0;
+const shard = (s) => { let n = 31; for (const c of s) n ^= c.charCodeAt(0); return n % 8; };
+async function modelFile(name) {
+  if (/^https:\/\/[a-z0-9.-]+\.rbxcdn\.com\//.test(name || '')) return fetch(name, { credentials: 'omit' });
+  if (!/^[\w-]{16,120}$/.test(name || '')) throw new Error('bad file');
+  for (const n of new Set([shard(name), shard(name.slice(0, 38)), 0, 1, 2, 3, 4, 5, 6, 7])) { const r = await fetch(`https://t${n}.rbxcdn.com/${name}`, { credentials: 'omit' }).catch(() => null); if (r && r.ok) return r; }
+  throw new Error('no file');
+}
+async function b64(r) { const b = new Uint8Array(await r.arrayBuffer()); if (b.length > 8e6) throw new Error('too big'); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); }
+async function model3d(kind, id) {
+  if (Date.now() < no3d) return null;
+  const url = kind === 'Full' ? `https://thumbnails.roblox.com/v1/users/avatar-3d?userId=${id}` : `https://thumbnails.roblox.com/v1/assets-thumbnail-3d?assetId=${id}`;
+  for (let n = 0; n < 4; n++) {
+    const r = await fetch(url, { credentials: 'include' }); if (r.status === 401 || r.status === 403 || r.status === 429) { no3d = Date.now() + 6e5; return null; } if (!r.ok) return null;
+    const d = await r.json();
+    if (d.state === 'Completed' && d.imageUrl) {
+      if (!/^https:\/\/[a-z0-9.-]+\.rbxcdn\.com\//.test(d.imageUrl)) return null;
+      const i = await (await fetch(d.imageUrl, { credentials: 'omit' })).json(); if (!i || !i.obj) return null;
+      const [obj, mtl] = await Promise.all([modelFile(i.obj).then((q) => q.text()), i.mtl ? modelFile(i.mtl).then((q) => q.text()).catch(() => '') : '']); if (obj.length > 3e7) return null;
+      const used = [...new Set([...mtl.matchAll(/^\s*map_Kd\s+(?:.*\s)?(\S+)\s*$/gm)].map((q) => q[1]))], want = (used.length ? used : (i.textures || []).slice(0, 1)).slice(0, 40);
+      const pics = Object.fromEntries((await Promise.all(want.map(async (t) => [t, await modelFile(t).then(b64).catch(() => null)]))).filter((q) => q[1]));
+      if (want.length && !Object.keys(pics).length) return null;
+      return { obj, mtl, pics, dir: (i.camera && i.camera.direction) || null };
+    }
+    if (d.state !== 'Pending') return null;
+    await new Promise((q) => setTimeout(q, 1200 * (n + 1)));
+  }
+  return null;
 }
 async function figure(kind, id) {
   if (kind === 'Full') thumbs.delete(`Full:${id}`); // you may have changed your avatar since last time
@@ -509,6 +541,7 @@ sigs: async () => { sigs ??= get('sig', {}); return sigs; },
   pace: async (m) => Object.fromEntries((await Promise.all((m.ids || []).filter((i) => /^\d+$/.test(i)).slice(0, 4).map(async (i) => [i, await pace(i).catch(() => null)]))).filter((x) => x[1] !== null)),
   thumbs: async (m) => Object.fromEntries(await Promise.all((m.list || []).slice(0, 300).map(async ([k, i]) => [`${k}:${i}`, await thumb(k, i)]))),
   figures: async (m) => Object.fromEntries(await Promise.all((m.list || []).filter(([k, i]) => ['Full', 'Big', 'Bundle'].includes(k) && /^\d+$/.test(i)).slice(0, 5).map(async ([k, i]) => [`${k}:${i}`, await figure(k, i).catch(() => null)]))),
+  model: async (m) => (['Full', 'Big'].includes(m.kind) && /^\d+$/.test(m.id) ? model3d(m.kind, m.id).catch(() => null) : null),
   dataUrls: (m) => Promise.all((m.urls || []).slice(0, 12).map((u) => dataUrl(u).catch(() => null))),
   ads: () => recentAds(),
   testAlert: async (m = {}) => {

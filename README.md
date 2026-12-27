@@ -222,19 +222,29 @@ This data comes from [RoUtility](https://routility.io)'s free public API and is 
 
 ### Display case
 
-Your avatar with up to four of your limiteds, in front of a backdrop you pick: Gallery, Rooftop, Studio or Lake. Press **Display case** in Inventory. Only you see it, and your Roblox profile doesn't change.
+Your avatar on a throne, with up to four of your limiteds floating beside it. Press **Display case** in Inventory. Only you see it, and your Roblox profile doesn't change. **Take picture** saves the whole scene as a large picture you can share.
 
 ![Display case](docs/display-case.webp)
 
-| Rooftop | Lake |
+- **Six throne rooms:** Ascendant, Dominion, Inferno, Frost, Void and Storm, each with its own light, fire, fog or weather.
+- **Four poses:** Throne, Stand, Wave and Float. Your avatar breathes, looks around and follows your pointer.
+- Drag your avatar or an item to turn it. Anything Roblox has no 3D model for is shown as its normal picture.
+
+| Dominion | Inferno |
 | :---: | :---: |
-| ![Rooftop backdrop](docs/display-rooftop.webp) | ![Lake backdrop](docs/display-lake.webp) |
+| ![Dominion room](docs/display-dominion.webp) | ![Inferno room](docs/display-inferno.webp) |
+| **Frost** | **Void** |
+| ![Frost room](docs/display-frost.webp) | ![Void room](docs/display-void.webp) |
 
 ### Proofs
 
 A picture of any trade and matching text to paste, with values from the day of the trade when Tally has them. Choose whether to show value, RAP, the trader's name and serials.
 
 ![Trade proof](docs/proof.webp)
+
+**Proof collection:** Market > Proofs lists finished trades from everyone, newest first, written the way traders post them, with the OP or LB worked out. Search any item to see only its proofs, keep to items you own or want, or show just the big ones. "Your trades" does the same for your own. Other people's trades come from [RoUtility](https://routility.io), so some are missing.
+
+![Proof collection](docs/proof-collection.webp)
 
 ### Alerts and sounds
 

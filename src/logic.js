@@ -10,7 +10,7 @@
 
   const DEFAULTS = {
     pageValues: true, tradeLines: true, pills: true, proofBtn: true, pastBtn: true, moreLinks: true, rowBoxes: true, yield: true, demandBadge: true, itemFlags: true, hoverCards: true, profileBar: true, itemBar: true, cardTags: true,
-    goal: null, soundTrade: 'chime', soundDone: 'win', soundOther: 'pop', soundVolume: 0.7, theme: 'roblox', fx: 'full', palette: 'classic', streamer: false, blurSerials: false, caseBack: 'case', caseItems: null,
+    goal: null, soundTrade: 'chime', soundDone: 'win', soundOther: 'pop', soundVolume: 0.7, theme: 'roblox', fx: 'full', palette: 'classic', streamer: false, blurSerials: false, caseBack: 'ivory', casePose: 'throne', caseItems: null,
     notifyInbound: true, notifyCompleted: true, notifyInactive: false, notifyMinPct: null, notifyValues: true, notifyStay: false, notifyItems: false, notifyHold: false,
   };
 

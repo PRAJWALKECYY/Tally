@@ -66,7 +66,7 @@
     up: 'M4 16l6-6 4 4 6-7M15 7h5v5', down: 'M4 8l6 6 4-4 6 7M15 17h5v-5', flat: 'M4 12h16', wave: 'M3 14c3-8 5-8 7.5-2S16 20 21 9',
     eye: 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeoff: 'M4 4l16 16M9.5 5.8A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a18 18 0 0 1-3.2 3.9M6.2 7.6A17 17 0 0 0 2 12s3.6 6.5 10 6.5a10 10 0 0 0 4.4-1M10 10a3 3 0 0 0 4.1 4.1',
     past: 'M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4.5l3 2',
-    back: 'M20 12H5M11 6l-6 6 6 6', to: 'M4 12h15M13 6l6 6-6 6', x: 'M6 6l12 12M18 6 6 18', copy: 'M8 8h12v12H8zM4 16V4h12', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', cog: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4',
+    back: 'M20 12H5M11 6l-6 6 6 6', to: 'M4 12h15M13 6l6 6-6 6', x: 'M6 6l12 12M18 6 6 18', camera: 'M3 8h4l2-3h6l2 3h4v11H3zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z', copy: 'M8 8h12v12H8zM4 16V4h12', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', cog: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4',
     swap: 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4', list: 'M4 6h16M4 12h16M4 18h10', build: 'M12 5v14M5 12h14', box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', pulse: 'M3 12h4l3-7 4 14 3-7h4', refresh: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', search: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20', check: 'M5 12.5l4.5 4.5L19 7', trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
   };
   const icon = (name, size = 16) => svg('svg', { viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'tly-ic', 'aria-hidden': 'true' }, svg('path', { d: PATHS[name] }));
