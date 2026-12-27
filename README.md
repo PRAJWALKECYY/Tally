@@ -25,12 +25,53 @@
 
 Works in Chrome, Edge, Brave and Opera, version 120 or newer.
 
-1. On this page press **Code**, then **Download ZIP**, and unzip it somewhere you'll keep it.
-2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-3. Press **Load unpacked** and choose the unzipped folder, the one with `manifest.json` in it.
-4. Open roblox.com/trades. Press **Trade panel**, or **Alt+T** on any Roblox page.
+### 1. Download it
 
-To update, replace the files, press reload on the extensions page, then refresh Roblox. Your settings and history stay.
+Open the **[latest release](https://github.com/PRAJWALKECYY/Tally/releases/latest)**, scroll to **Assets** and click the **Tally** zip, not the "Source code" ones.
+
+![An arrow pointing at the Tally zip in the release's Assets list](docs/install/1-download.webp)
+
+### 2. Unzip it
+
+Right-click the zip and press **Extract All**. Keep the folder somewhere safe: if you delete or move it, Tally stops working.
+
+![An arrow pointing at Extract All in the zip's right-click menu](docs/install/2-unzip.webp)
+
+### 3. Turn on Developer mode
+
+Type `chrome://extensions` in the address bar and press Enter. In Edge it's `edge://extensions`, where the switch is in a different spot. Turn on **Developer mode**.
+
+![An arrow pointing at the Developer mode switch at the top right](docs/install/3-developer-mode.webp)
+
+### 4. Press Load unpacked
+
+![An arrow pointing at the Load unpacked button at the top left](docs/install/4-load-unpacked.webp)
+
+### 5. Choose the Tally folder
+
+Open the folder you unzipped, click the **Tally** folder inside it, then press **Select Folder**.
+
+![Arrows pointing at the Tally folder, then at Select Folder](docs/install/5-choose-folder.webp)
+
+If it says the manifest file is missing, you picked the outer folder. Choose the **Tally** folder inside it, the one with `manifest.json` in it.
+
+### 6. Check that it's on
+
+Tally now shows in your extensions, with its switch on.
+
+![An arrow pointing at Tally's switch, turned on](docs/install/6-installed.webp)
+
+### 7. Open it on Roblox
+
+Go to [roblox.com/trades](https://www.roblox.com/trades) and refresh the page if it was already open. Press **Trade panel**, or **Alt+T** on any Roblox page.
+
+![An arrow pointing at the Trade panel button on Roblox's trades page](docs/install/7-trade-panel.webp)
+
+<sub>Steps 2 and 5 are drawings, so your windows will look a little different.</sub>
+
+### Updating
+
+Replace the files, press reload on the extensions page, then refresh Roblox. Your settings and history stay.
 
 ## Features
 
