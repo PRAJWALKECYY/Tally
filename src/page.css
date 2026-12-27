@@ -1,0 +1,98 @@
+/* Tokens sit on <html> so they reach the page, the trade panel's shadow root and the popup alike. Greys follow Roblox's own. */
+html {
+  --tly-bg: #191a1f; --tly-panel: #222329; --tly-raised: #2c2d34; --tly-hover: #383941; --tly-line: #ffffff1c; --tly-line2: #ffffff3d;
+  --tly-text: #f7f7f8; --tly-dim: #b4b5bd; --tly-win: #20d742; --tly-loss: #ff4545; --tly-winbar: #20d742; --tly-lossbar: #d72020; --tly-winbg: #20d74233; --tly-lossbg: #d7202042; --tly-warn: #ffc83d; --tly-rare: #7cc8ff;
+  --tly-box: #2d2f30; --tly-rowbox: #343638; --tly-mark: #1f8bff; --tly-acc: #335fff; --tly-on-acc: #fff; --tly-shadow: 0 10px 32px #0009;
+}
+html[data-tly-theme="light"] {
+  --tly-bg: #fff; --tly-panel: #f4f5f7; --tly-raised: #e9ebee; --tly-hover: #dcdfe3; --tly-line: #00000021; --tly-line2: #00000045;
+  --tly-text: #202227; --tly-dim: #5b5f68; --tly-win: #0a7d22; --tly-loss: #d72020; --tly-winbg: #20d74240; --tly-lossbg: #d720202b; --tly-rare: #0f78c4; --tly-box: #dee1e3; --tly-rowbox: #d9dbdc; --tly-mark: #0a74e0; --tly-shadow: 0 10px 32px #0003;
+}
+html[data-tly-palette="colorblind"] { --tly-win: #5cb0ff; --tly-loss: #ffa53d; --tly-winbar: #2f95ff; --tly-lossbar: #ff9416; --tly-winbg: #1f6fc04d; --tly-lossbg: #b86a0052; }
+html[data-tly-theme="light"][data-tly-palette="colorblind"] { --tly-win: #0b62b8; --tly-loss: #9a5200; }
+
+/* Theme colours, set only on Tally's own windows */
+[data-skin] { --tly-line: #ffffff1c; --tly-line2: #ffffff42; }
+[data-skin="roblox"] { --tly-bg: #191a1f; --tly-panel: #222329; --tly-raised: #2c2d34; --tly-acc: #335fff; }
+[data-skin="christmas"] { --tly-bg: #0d2018; --tly-panel: #142c21; --tly-raised: #1c3a2c; --tly-hover: #274c3b; --tly-box: #1a3528; --tly-rowbox: #234534; --tly-text: #f6f4ec; --tly-dim: #a9c0b2; --tly-acc: #c9252d; --tly-on-acc: #fff; --tly-mark: #e5484d; }
+[data-skin="halloween"] { --tly-bg: #17111d; --tly-panel: #211829; --tly-raised: #2d2138; --tly-hover: #3b2c49; --tly-box: #281d32; --tly-rowbox: #352743; --tly-text: #f8f0e6; --tly-dim: #b9a9c4; --tly-acc: #f07a13; --tly-on-acc: #1c0f02; --tly-mark: #f07a13; }
+[data-skin="midnight"] { --tly-bg: #0a1022; --tly-panel: #111a33; --tly-raised: #1a2545; --tly-hover: #25335c; --tly-box: #16203d; --tly-rowbox: #1f2c51; --tly-text: #eef2ff; --tly-dim: #9facd0; --tly-acc: #5b7cff; --tly-on-acc: #fff; --tly-mark: #6c8cff; }
+[data-skin="gold"] { --tly-bg: #100f0c; --tly-panel: #1a1813; --tly-raised: #26231b; --tly-hover: #353025; --tly-box: #221f18; --tly-rowbox: #2f2b21; --tly-text: #f8f1de; --tly-dim: #b8ac8d; --tly-acc: #dcb04a; --tly-on-acc: #1b1405; --tly-mark: #c79a2f; }
+[data-skin="sakura"], [data-skin="classic"] { --tly-line: #00000021; --tly-line2: #0000004d; --tly-win: #0a7d22; --tly-loss: #c81e1e; --tly-rare: #0f78c4; --tly-winbar: #17b636; --tly-shadow: 0 10px 32px #0005; }
+[data-skin="sakura"] { --tly-bg: #fff6f8; --tly-panel: #fdeaf0; --tly-raised: #f9dbe5; --tly-hover: #f3c6d5; --tly-box: #f7d5e0; --tly-rowbox: #f7d5e0; --tly-text: #40202c; --tly-dim: #84596a; --tly-acc: #c93f72; --tly-on-acc: #fff; --tly-mark: #c93f72; }
+[data-skin="classic"] { --tly-bg: #fff; --tly-panel: #f2f2f2; --tly-raised: #e3e3e3; --tly-hover: #d5d5d5; --tly-box: #e3e3e3; --tly-rowbox: #e3e3e3; --tly-text: #343434; --tly-dim: #666; --tly-acc: #0063d1; --tly-on-acc: #fff; --tly-mark: #0074bd; }
+html[data-tly-palette="colorblind"] [data-skin]:is([data-skin="sakura"], [data-skin="classic"]) { --tly-win: #0b62b8; --tly-loss: #9a5200; --tly-winbar: #2f95ff; }
+
+.tly-num { font-variant-numeric: tabular-nums; } .tly-dim { color: var(--tly-dim); } .tly-ic { flex: none; display: block; }
+.tly-num.up { color: var(--tly-win); } .tly-num.dn { color: var(--tly-loss); }
+.tly-mark { display: inline-grid; place-items: center; flex: none; color: var(--tly-mark); vertical-align: -4px; margin-right: 5px; } .tly-mark svg { display: block; }
+
+/* Value line, a copy of Roblox's RAP line */
+.tly-line { display: flex !important; align-items: center; margin-top: 0; white-space: nowrap; } .tly-line .tly-num { overflow: hidden; text-overflow: ellipsis; }
+.tly-link { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; margin-left: 4px; color: var(--tly-dim); cursor: pointer; border-radius: 4px; } .tly-link:hover { color: var(--tly-text); }
+.trade-request-item :is(.item-card-price, .item-value) { display: inline-flex !important; align-items: center; width: auto; } .trade-request-item .tly-line { margin-left: 8px; }
+
+/* On thumbnails */
+.item-card-thumb-container { position: relative; }
+.tly-corner { position: absolute; top: 4px; left: 4px; right: 4px; z-index: 3; display: flex; flex-wrap: wrap; gap: 3px; pointer-events: none; }
+.tly-flag { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #191a1fe6; color: #fff; } .tly-flag.rare { color: #7cc8ff; } .tly-flag.want { color: #ff8d9d; } .tly-hold { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px 0 5px; border-radius: 6px; font: 700 12.5px/22px "Builder Sans", "Segoe UI", sans-serif; background: #191a1fe6; color: #fff; }
+.tly-way { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px 0 5px; border-radius: 6px; font: 700 12.5px/22px "Builder Sans", "Segoe UI", sans-serif; background: #12873a; color: #fff; } .tly-way[data-w="down"] { background: #c22020; } .tly-way[data-w="mayup"] { background: #191a1fe6; color: #4fe07f; } .tly-way[data-w="maydown"] { background: #191a1fe6; color: #ff8080; }
+.tly-proj { height: 22px; padding: 0 8px; border-radius: 6px; background: #ffc83d; color: #241a00; font: 700 12.5px/22px "Builder Sans", "Segoe UI", sans-serif; }
+.tly-badge { position: absolute; right: 4px; bottom: 4px; z-index: 3; min-width: 34px; padding: 0 8px; border-radius: 11px; background: #191a1fe6; color: #fff; font: 700 13px/22px "Builder Sans", "Segoe UI", sans-serif; text-align: center; }
+
+/* Totals, copies of Roblox's Total line */
+.tly-plain { display: flex; justify-content: space-between; font-weight: 600; } .tly-total .robux-line-amount { display: inline-flex; align-items: center; }
+
+/* Between the two sides */
+.tly-between { display: grid; gap: 8px; margin: 14px 0; font: 400 14px/1.4 "Builder Sans", "Segoe UI", system-ui, sans-serif; color: var(--tly-text); }
+.tly-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.tly-pill { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 30px; padding: 5px; background: var(--tly-box); color: var(--tly-text); font: 400 20px/1 "Builder Sans", "HCo Gotham SSm", "Segoe UI", Arial, sans-serif; white-space: nowrap; cursor: default; }
+.tly-arrow { flex: none; display: block; color: var(--tly-winbar); transform: scale(1.3); margin-right: 3px; } .tly-arrow.dn { color: var(--tly-lossbar); }
+.tly-partner { margin: 0; font-size: 13px; color: var(--tly-dim); } .tly-plan { display: grid; justify-items: start; gap: 4px; font-size: 13px; } .tly-plan > div { display: flex; flex-wrap: wrap; gap: 4px 10px; } .tly-planmsg { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 600; } .tly-planmsg[data-ok="true"] { color: var(--tly-win); } .tly-todo { display: inline-flex; align-items: center; gap: 4px; } .tly-todo[data-done="true"] { color: var(--tly-win); }
+.tly-text { display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; border: 0; background: none; color: var(--tly-dim); font: 500 13px/1.3 "Builder Sans", "Segoe UI", system-ui, sans-serif; cursor: pointer; } .tly-text:hover { color: var(--tly-text); text-decoration: underline; } .tly-text[aria-pressed="true"] { color: var(--tly-loss); }
+
+/* Trade rows: give over get, with a green or red bar */
+.trade-row { position: relative; }
+.tly-box { position: relative; display: inline-grid; padding: 1px 5px 1px 23px; background: var(--tly-rowbox); color: var(--tly-text); font: 700 15px/1.45 "Builder Sans", "HCo Gotham SSm", "Segoe UI", Arial, sans-serif; text-align: right; }
+.tly-box::before { content: ''; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 13px; background: #6b6d6f; } .tly-box > span + span { border-top: 1px solid var(--tly-line2); }
+.tly-box[data-v="win"]::before { background: var(--tly-winbar); } .tly-box[data-v="loss"]::before { background: var(--tly-lossbar); }
+.trade-row > .tly-box { position: absolute; right: 0; bottom: 0; z-index: 2; pointer-events: none; border-top-left-radius: 7px; } .trade-row > .tly-box::before { border-top-left-radius: 5px; }
+
+/* Item page rows */
+.tly-rowval { display: flex !important; align-items: center; flex-wrap: wrap; gap: 4px 8px; color: var(--tly-text); } .tly-rowval .tly-mark { margin: 0; } .tly-rowval .tly-text { margin-left: 8px; }
+
+/* Buttons shared with the panel */
+.tly-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--tly-raised); color: var(--tly-text); font: 600 14px/1 "Builder Sans", "Segoe UI", system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.tly-btn:hover { background: var(--tly-hover); } .tly-btn:disabled { opacity: .5; cursor: default; } .tly-btn.main { background: var(--tly-acc); color: var(--tly-on-acc); } .tly-btn.main:hover { filter: brightness(1.1); } .tly-btn.ghost { background: none; } .tly-btn.ghost:hover { background: var(--tly-raised); } .tly-btn.danger { background: #c02b22; color: #fff; } .tly-btn[aria-pressed="true"] { background: var(--tly-acc); color: var(--tly-on-acc); }
+.tly-acts { display: flex; flex-wrap: wrap; gap: 8px; } :is(.tly-btn, .tly-launch, .tly-link, .tly-text):focus-visible { outline: 2px solid var(--tly-acc); outline-offset: 2px; }
+.tly-launch { display: inline-flex; align-items: center; gap: 3px; height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--tly-raised); color: var(--tly-text); font: 600 14px/1 "Builder Sans", "Segoe UI", sans-serif; white-space: nowrap; flex: none; cursor: pointer; margin-left: 8px; position: sticky; right: 12px; z-index: 5; } .tly-launch:hover { background: var(--tly-hover); } .tly-launch.float { position: fixed; right: 24px; top: 64px; z-index: 900; box-shadow: var(--tly-shadow); }
+.tly-img { opacity: 0; transition: opacity .16s; } .tly-img.ok { opacity: 1; }
+
+/* Hover card */
+.tly-hover, .tly-toast { font: 400 14px/1.4 "Builder Sans", "Segoe UI", system-ui, sans-serif; color: var(--tly-text); } .tly-hover *, .tly-toast * { box-sizing: border-box; }
+.tly-hover { box-sizing: border-box; position: fixed; left: 0; top: 0; z-index: 2147483600; width: min(320px, calc(100vw - 16px)); padding: 14px 16px; border-radius: 10px; background: var(--tly-bg); border: 1px solid var(--tly-line2); box-shadow: var(--tly-shadow); opacity: 0; visibility: hidden; transition: opacity .1s; } .tly-hover.on { opacity: 1; visibility: visible; }
+/* An unseen edge, so the pointer never falls into the gap on its way over. */
+.tly-hin { max-height: calc(100vh - 46px); overflow-y: auto; } .tly-hover::before { content: ''; position: absolute; top: 0; bottom: 0; width: 14px; left: -14px; } .tly-hover[data-side="left"]::before { left: auto; right: -14px; }
+.tly-hacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } .tly-hacts .tly-btn { flex: 1; min-height: 34px; padding: 0 8px; font-size: 13px; }
+.tly-hhead { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; } .tly-hflags { display: inline-flex; align-items: center; gap: 5px; } .tly-hbig, .tly-hstats { display: flex; gap: 24px; margin-top: 8px; } .tly-hstats { gap: 18px; } .tly-hbig > div, .tly-hstats > div { display: grid; } .tly-hbig .tly-dim, .tly-hstats .tly-dim { font-size: 12px; } .tly-hbig .tly-num { font-size: 18px; font-weight: 700; line-height: 1.2; } .tly-hstats .tly-num { font-weight: 600; } .tly-hmeta { display: flex; gap: 16px; margin: 8px 0 10px; } .tly-hwarn { margin: 10px 0 0; font-weight: 600; }
+.tly-dem, .tly-trend { display: inline-flex; align-items: center; gap: 6px; } .tly-pips { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 11px; } .tly-pips i { width: 3px; border-radius: 1px; background: var(--tly-line2); height: 11px; } .tly-pips i.on { background: var(--tly-mark); }
+.tly-chart { display: block; width: 100%; height: auto; } .tly-cline { fill: none; stroke: var(--tly-mark); stroke-width: 1.8; stroke-linejoin: round; } .tly-carea { fill: var(--tly-mark); opacity: .16; } .tly-crap { stroke: var(--tly-warn); stroke-width: 1.4; stroke-dasharray: 4 4; } .tly-cdot { fill: var(--tly-mark); } .tly-cfoot { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; } .tly-ccap { display: flex; gap: 8px; } .tly-nochart { padding: 16px 0; font-size: 13px; } .tly-skel { height: 84px; border-radius: 8px; background: var(--tly-raised); }
+.tly-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 2147483601; display: flex; align-items: center; gap: 12px; max-width: min(620px, calc(100vw - 32px)); padding: 12px 14px 12px 18px; border-radius: 10px; background: var(--tly-bg); border: 1px solid var(--tly-line2); box-shadow: var(--tly-shadow); }
+/* Motion: short, on opacity and transform only, and off when the system asks for less. */
+@keyframes tly-in { from { opacity: 0; } } .tly-line, .tly-total, .tly-between, .tly-box, .tly-row, .tly-prof, .tly-corner, .tly-badge { animation: tly-in .16s ease-out; }
+.tly-btn, .tly-launch, .tly-link, .tly-text { transition: background-color .12s, color .12s, transform .12s; } :is(.tly-btn, .tly-launch):active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .tly-line, .tly-total, .tly-between, .tly-box, .tly-row, .tly-prof, .tly-corner, .tly-badge { animation: none; } .tly-btn, .tly-launch, .tly-hover, .tly-img { transition: none; } }
+html.tly-lock { overflow: hidden !important; }
+
+/* The line chart, shared by the Profit tab and the popup */
+.line { --g: var(--tly-win); } .line[data-v="loss"] { --g: var(--tly-loss); } .line[data-v="even"] { --g: var(--tly-dim); } .lplot { position: relative; touch-action: pan-y; } .lplot.pick { cursor: pointer; } .lplot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .lplot path { vector-effect: non-scaling-stroke; } .lline { fill: none; stroke: var(--g); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .larea { fill: var(--g); opacity: .08; } .lbase { stroke: var(--tly-line2); stroke-width: 1; stroke-dasharray: 2 4; } .ldot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 2px var(--tly-bg); pointer-events: none; } .lrule { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--tly-line2); pointer-events: none; } .lrule[hidden] { display: none; } .lgrid { stroke: var(--tly-line); stroke-width: 1; } .scaled { padding-left: 58px; } .scaled .lbase { stroke-dasharray: none; } .ltick { position: absolute; right: calc(100% + 12px); transform: translateY(-50%); font-size: 13px; color: var(--tly-dim); white-space: nowrap; pointer-events: none; } .scaled .larea { opacity: .12; } .scaled .lline { stroke-width: 2.5; }
+.lmark { position: absolute; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; border-radius: 50%; background: var(--tly-win); box-shadow: 0 0 0 3px var(--tly-panel); cursor: pointer; } .lmark[data-v="loss"] { background: var(--tly-loss); } .lmark path { fill: #fff; } .lmark:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px var(--tly-text); } .lplot .lmark svg { position: static; width: 10px; height: 10px; }
+.ltip { position: absolute; top: 0; z-index: 3; display: grid; padding: 7px 11px; border-radius: 8px; background: var(--tly-raised); font-size: 13px; line-height: 1.35; white-space: nowrap; pointer-events: none; transform: translateX(14px); } .ltip b { font-size: 16px; } .ltip[data-side="left"] { transform: translateX(calc(-100% - 14px)); } .ltip[hidden] { display: none; } .lends { display: flex; justify-content: space-between; font-size: 13px; padding-top: 6px; }
+.tly-doors { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The real digits are not drawn at all, so nothing can be sharpened back. */
+.tly-tools { display: inline-flex; align-items: center; margin-left: 8px; vertical-align: middle; } .tly-trader { width: 36px; height: 36px; margin: 0; } h2 > .tly-trader, p > .tly-trader { width: 28px; height: 28px; margin-left: 6px; vertical-align: middle; }
+.tly-blurbtn { width: 36px; margin: 0; padding: 0; vertical-align: middle; background: none; } .tly-btn.tly-blurbtn[aria-pressed=true] { background: none; color: var(--tly-acc); } .tly-btn.tly-blurbtn:hover { background: var(--tly-hover); }
+html.tly-noserial .limited-number-container > * { display: none !important; }
+html.tly-noserial .tly-hash { font-size: 0 !important; }
+html.tly-noserial .limited-number-container:not(.ng-hide)::after, html.tly-noserial .tly-hash::after { content: "#8888" / "Serial hidden"; display: inline-block; font-size: 12px; font-weight: 600; filter: blur(4px); user-select: none; }
+.tly-blur { display: inline-block; filter: blur(4px); user-select: none; }
