@@ -259,9 +259,13 @@ A picture of any trade and matching text to paste, with values from the day of t
 
 ### Toolbar popup
 
-Click Tally in the toolbar to look up any item or player, and to see your latest inbound trades without opening Roblox.
+Click Tally in the toolbar to see your total, your profit over time, your goal and best items, and your latest inbound trades, without opening Roblox.
 
-<p align="center"><img src="docs/popup-search.webp" width="300" alt="Item search in the toolbar popup"> &nbsp; <img src="docs/popup.webp" width="300" alt="Latest trades in the toolbar popup"></p>
+- **Quick view:** click an inbound trade to open it right there, with every item, its value, RAP and demand, and what you win or lose. The arrows go through all your inbound trades.
+- **Item details:** click an item for its cheapest price, its Rolimons and Roblox pages, and its past trades.
+- **Search** any item or player.
+
+<p align="center"><img src="docs/popup.webp" width="270" alt="Total, profit and latest trades in the toolbar popup"> &nbsp; <img src="docs/popup-quick-view.webp" width="270" alt="Quick view of an inbound trade in the toolbar popup"> &nbsp; <img src="docs/popup-search.webp" width="270" alt="Item search in the toolbar popup"></p>
 
 ### Themes
 
